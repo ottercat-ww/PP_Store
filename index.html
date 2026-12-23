@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주 잡화점</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #222222;
+      font-family: 'Pretendard', sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 55px 0 80px;
+    }
+
+    header {
+      margin-bottom: 45px;
+      text-align: center;
+    }
+
+    .shop-title {
+      margin: 0;
+      color: #013ff8;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .shop-subtitle {
+      margin-top: 12px;
+      color: #777777;
+      font-size: 15px;
+    }
+
+    .section-title {
+      margin: 0 0 20px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      border: 1px solid #eeeeee;
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    .product-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f7f7f7;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-image {
+      color: #aaaaaa;
+      font-size: 13px;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .product-description {
+      min-height: 36px;
+      margin: 9px 0 14px;
+      color: #888888;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .product-price {
+      margin-bottom: 16px;
+      color: #013ff8;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quantity-control button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #222222;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .quantity-control button:hover {
+      border-color: #013ff8;
+      color: #013ff8;
+    }
+
+    .quantity {
+      min-width: 30px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .order-section {
+      margin-top: 65px;
+    }
+
+    .order-box {
+      padding: 28px;
+      border: 1px solid #eeeeee;
+      border-radius: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .required {
+      color: #013ff8;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dddddd;
+      border-radius: 9px;
+      outline: none;
+      background: #ffffff;
+      color: #222222;
+      font-size: 14px;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: #013ff8;
+    }
+
+    .form-textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .help-text {
+      margin-top: 8px;
+      color: #888888;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .checkbox-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      color: #666666;
+      font-size: 13px;
+    }
+
+    .checkbox-line input {
+      accent-color: #013ff8;
+    }
+
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f5f7ff;
+    }
+
+    .total-label {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .total-price {
+      color: #013ff8;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .submit-button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 17px;
+      border: none;
+      border-radius: 10px;
+      background: #013ff8;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .submit-button:hover {
+      opacity: 0.88;
+    }
+
+    .submit-button:disabled {
+      background: #aaaaaa;
+      cursor: not-allowed;
+    }
+
+    .result-message {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #f5f7ff;
+      color: #013ff8;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .history-section {
+      margin-top: 65px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-item {
+      padding: 18px;
+      border: 1px solid #eeeeee;
+      border-radius: 12px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .history-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .history-date {
+      color: #999999;
+      font-size: 12px;
+    }
+
+    .history-product {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .history-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 10px;
+      color: #013ff8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .history-memo {
+      margin-top: 9px;
+      color: #888888;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .empty-message {
+      padding: 35px 15px;
+      color: #999999;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .loading {
+      padding: 35px 15px;
+      color: #999999;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      .container {
+        width: min(100% - 28px, 520px);
+        padding-top: 35px;
+      }
+
+      .shop-title {
+        font-size: 29px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-info {
+        padding: 13px;
+      }
+
+      .product-name {
+        font-size: 15px;
+      }
+
+      .product-description {
+        font-size: 13px;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        font-size: 16px;
+      }
+
+      .product-price {
+        font-size: 16px;
+      }
+
+      .order-box {
+        padding: 18px;
+      }
+
+      .total-price {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1 class="shop-title">우주 잡화점</h1>
+      <p class="shop-subtitle">마음에 드는 상품을 골라 주문해 주세요.</p>
+    </header>
+
+    <section>
+      <h2 class="section-title">상품 목록</h2>
+      <div id="productGrid" class="product-grid">
+        <div class="loading">상품을 불러오는 중입니다.</div>
+      </div>
+    </section>
+
+    <section class="order-section">
+      <h2 class="section-title">주문하기</h2>
+
+      <div class="order-box">
+
+        <div class="form-group">
+          <label class="form-label" for="customerName">
+            이름 <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="customerName"
+            class="form-input"
+            placeholder="이름을 입력해 주세요."
+            autocomplete="name"
+          >
+          <p class="help-text">이름은 보유 포인트와 함께 공개 주문기록에 표시됩니다.</p>
+        </div>
+
+<div class="form-group">
+  <label class="checkbox-line">
+    <input type="checkbox" id="buyerAnonymous">
+    구매자 익명으로 표시하기
+  </label>
+  <p class="help-text">
+    체크하면 공개 기록에 이름 대신 '익명'으로 표시됩니다.
+    실제 이름은 관리자용 주문내역에 저장됩니다.
+  </p>
+</div>
+
+        <div class="form-group">
+          <label class="form-label" for="pointBalance">
+            현재 보유 포인트 <span class="required">*</span>
+          </label>
+          <input
+            type="number"
+            id="pointBalance"
+            class="form-input"
+            placeholder="현재 가지고 있는 포인트를 입력해 주세요."
+            min="0"
+            step="1"
+          >
+          <p class="help-text">
+            본인이 현재 보유한 포인트를 입력해 주세요.
+            보유 포인트와 구매 후 잔여 포인트는 이름과 함께 공개됩니다.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="requestType">요청사항</label>
+          <select id="requestType" class="form-select" onchange="updateRequestFields()">
+            <option value="none">요청사항 없음</option>
+            <option value="delivery">타 개체에게 배달 요청</option>
+            <option value="other">기타 요청사항</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="deliveryGroup" style="display:none;">
+          <label class="form-label" for="deliveryInfo">어떤 개체에게 배달해드릴까요?</label>
+          <input
+            type="text"
+            id="deliveryInfo"
+            class="form-input"
+            placeholder="전하고자하는 말씀이 있으시면 전해드리겠습니다."
+          >
+        </div>
+
+        <div class="form-group" id="otherGroup" style="display:none;">
+          <label class="form-label" for="otherMemo">기타 요청사항</label>
+          <textarea
+            id="otherMemo"
+            class="form-textarea"
+            placeholder="요청사항을 입력해 주세요."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-line">
+            <input type="checkbox" id="memoAnonymous">
+            요청사항 익명으로 공개하기
+          </label>
+          <p class="help-text">
+            체크하면 공개 주문기록에 요청사항이 익명으로 표시됩니다.
+          </p>
+        </div>
+
+        <div class="total-box">
+          <span class="total-label">총 구매 포인트</span>
+          <span class="total-price" id="totalPrice">0P</span>
+        </div>
+
+        <button
+          type="button"
+          class="submit-button"
+          id="submitButton"
+          onclick="submitOrder()"
+        >
+          구매하기
+        </button>
+
+        <div id="resultMessage" class="result-message"></div>
+
+      </div>
+    </section>
+
+      </div>
+
+  <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwxRSHa8al0TDMZFswTBYLEyV9055EhhZHnrjsYyubFzDDce49obzOWnVcN3VMET7A/exec';
+
+    window.google = {
+      script: {
+        get run() {
+          let onSuccess = function() {};
+          let onFailure = console.error;
+
+          function call(action) {
+            return function(data) {
+              fetch(API_URL, {
+                method: 'POST',
+                body: JSON.stringify({ action: action, data: data })
+              })
+                .then(function(response) { return response.json(); })
+                .then(function(response) {
+                  if (!response.ok) throw new Error(response.error);
+                  return response.result;
+                })
+                .then(onSuccess, onFailure);
+            };
+          }
+
+          const runner = {
+            withSuccessHandler: function(fn) { onSuccess = fn; return runner; },
+            withFailureHandler: function(fn) { onFailure = fn; return runner; },
+            getProducts: call('getProducts'),
+            submitOrder: call('submitOrder')
+          };
+
+          return runner;
+        }
+      }
+    };
+    let products = [];
+    let quantities = {};
+    let orderCompleted = false;
+
+    // 숫자를 포인트 단위로 표시
+    function formatPrice(price) {
+      return Number(price || 0).toLocaleString('ko-KR') + 'P';
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, function(char) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        }[char];
+      });
+    }
+
+    // 상품 불러오기
+    
+function loadProducts() {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      // Code.gs에서 반환하는 객체 안의 products 배열을 가져옴
+      products = data && Array.isArray(data.products)
+        ? data.products
+        : [];
+
+      quantities = {};
+
+      products.forEach(function(product) {
+        quantities[product.id] = 0;
+      });
+
+      renderProducts();
+      updateTotal();
+    })
+    .withFailureHandler(function(error) {
+      document.getElementById('productGrid').innerHTML =
+        '<div class="empty-message">상품을 불러오지 못했습니다.</div>';
+
+      console.error('상품 불러오기 오류:', error);
+    })
+    .getProducts();
+}
+
+
+    // 상품 표시
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+
+      if (!products.length) {
+        grid.innerHTML = '<div class="empty-message">현재 판매 중인 상품이 없습니다.</div>';
+        return;
+      }
+
+      grid.innerHTML = products.map(function(product) {
+        const imageHtml = product.image
+          ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" onerror="this.parentElement.innerHTML='<span class=&quot;no-image&quot;>이미지를 불러올 수 없습니다.</span>'">`
+          : '<span class="no-image">이미지 없음</span>';
+
+        return `
+          <div class="product-card">
+            <div class="product-image">
+              ${imageHtml}
+            </div>
+
+            <div class="product-info">
+              <h3 class="product-name">${escapeHtml(product.name)}</h3>
+
+              <p class="product-description">${escapeHtml(String(product.description || '').trim())}</p>
+
+              <div class="product-price">${formatPrice(product.price)}</div>
+
+              <div class="quantity-control">
+                <button
+                  type="button"
+                  onclick="changeQuantity('${escapeHtml(product.id)}', -1)"
+                  aria-label="수량 줄이기"
+                >−</button>
+
+                <span class="quantity" id="quantity-${escapeHtml(product.id)}">0</span>
+
+                <button
+                  type="button"
+                  onclick="changeQuantity('${escapeHtml(product.id)}', 1)"
+                  aria-label="수량 늘리기"
+                >+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 요청사항 입력창 표시
+    function updateRequestFields() {
+      const type = document.getElementById('requestType').value;
+
+      document.getElementById('deliveryGroup').style.display =
+        type === 'delivery' ? 'block' : 'none';
+
+      document.getElementById('otherGroup').style.display =
+        type === 'other' ? 'block' : 'none';
+    }
+
+    // 상품 수량 변경
+    function changeQuantity(id, amount) {
+      if (orderCompleted) return;
+
+      const product = products.find(function(item) {
+        return String(item.id) === String(id);
+      });
+
+      if (!product) return;
+
+      quantities[id] = Math.max(0, (quantities[id] || 0) + amount);
+
+      const quantityElement = document.getElementById('quantity-' + id);
+
+      if (quantityElement) {
+        quantityElement.textContent = quantities[id];
+      }
+
+      updateTotal();
+    }
+
+    // 총 구매 포인트 계산
+    function updateTotal() {
+      let total = 0;
+
+      products.forEach(function(product) {
+        total += Number(product.price) * Number(quantities[product.id] || 0);
+      });
+
+      document.getElementById('totalPrice').textContent = formatPrice(total);
+
+      return total;
+    }
+
+    // 공개 주문기록 불러오기
+    function loadPublicOrders() {
+      google.script.run
+        .withSuccessHandler(function(data) {
+          const list = document.getElementById('historyList');
+
+          if (!data || data.length === 0) {
+            list.innerHTML = '<div class="empty-message">아직 주문기록이 없습니다.</div>';
+            return;
+          }
+
+          list.innerHTML = data.map(function(order) {
+            return `
+              <div class="history-item">
+                <div class="history-top">
+                  <span class="history-name">${escapeHtml(order.name)}</span>
+                  <span class="history-date">${escapeHtml(order.date)}</span>
+                </div>
+
+                <div class="history-product">
+                  ${escapeHtml(order.product)}
+                  ${Number(order.quantity)}개
+                </div>
+
+                <div class="history-points">
+                  <span>구매 전 보유: ${formatPrice(order.initialBalance)}</span>
+                  <span>구매 후 잔여: ${formatPrice(order.remainingBalance)}</span>
+                </div>
+
+                ${order.memo
+                  ? `<div class="history-memo">${escapeHtml(order.memo)}</div>`
+                  : ''}
+              </div>
+            `;
+          }).join('');
+        })
+        .withFailureHandler(function(error) {
+          document.getElementById('historyList').innerHTML =
+            '<div class="empty-message">주문기록을 불러오지 못했습니다.</div>';
+          console.error(error);
+        })
+        .getPublicOrders();
+    }
+
+    // 구매하기
+    function submitOrder() {
+      if (orderCompleted) {
+        alert('이미 주문이 완료되었습니다.');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const pointBalanceInput = document.getElementById('pointBalance').value.trim();
+      const pointBalance = Number(pointBalanceInput);
+
+      const requestType = document.getElementById('requestType').value;
+      const memoAnonymous = document.getElementById('memoAnonymous').checked;
+      const buyerAnonymous = document.getElementById('buyerAnonymous').checked;
+
+      if (!name) {
+        alert('이름을 입력해 주세요.');
+        document.getElementById('customerName').focus();
+        return;
+      }
+
+      if (
+        pointBalanceInput === '' ||
+        !Number.isSafeInteger(pointBalance) ||
+        pointBalance < 0
+      ) {
+        alert('현재 보유 포인트를 0 이상의 정수로 입력해 주세요.');
+        document.getElementById('pointBalance').focus();
+        return;
+      }
+
+      let memo = '';
+
+      if (requestType === 'delivery') {
+        memo = document.getElementById('deliveryInfo').value.trim();
+      } else if (requestType === 'other') {
+        memo = document.getElementById('otherMemo').value.trim();
+      }
+
+      const items = [];
+
+      products.forEach(function(product) {
+        const quantity = Number(quantities[product.id] || 0);
+
+        if (quantity > 0) {
+          items.push({
+            id: product.id,
+            quantity: quantity
+          });
+        }
+      });
+
+      if (items.length === 0) {
+        alert('구매할 상품을 하나 이상 선택해 주세요.');
+        return;
+      }
+
+      const total = updateTotal();
+      const remainingBalance = pointBalance - total;
+
+      if (remainingBalance < 0) {
+        alert(
+          '보유 포인트가 부족합니다.\n\n' +
+          '현재 보유 포인트: ' + formatPrice(pointBalance) + '\n' +
+          '필요 포인트: ' + formatPrice(total) + '\n' +
+          '부족 포인트: ' + formatPrice(Math.abs(remainingBalance))
+        );
+        return;
+      }
+
+      const confirmMessage =
+        '아래 내용으로 구매하시겠습니까?\n\n' +
+        '이름: ' + name + '\n' +
+        '구매 전 보유 포인트: ' + formatPrice(pointBalance) + '\n' +
+        '구매 포인트: ' + formatPrice(total) + '\n' +
+        '구매 후 잔여 포인트: ' + formatPrice(remainingBalance);
+
+      if (!confirm(confirmMessage)) {
+        return;
+      }
+
+      const submitButton = document.getElementById('submitButton');
+      const resultMessage = document.getElementById('resultMessage');
+
+      submitButton.disabled = true;
+      submitButton.textContent = '주문 처리 중...';
+
+      resultMessage.style.display = 'none';
+
+      const formData = {
+  name: name,
+  pointBalance: pointBalance,
+  buyerAnonymous: buyerAnonymous,
+  memo: memo,
+  memoAnonymous: memoAnonymous,
+  items: items
+};
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (!result || !result.success) {
+            submitButton.disabled = false;
+            submitButton.textContent = '구매하기';
+
+            alert(
+              result && result.message
+                ? result.message
+                : '주문 처리에 실패했습니다.'
+            );
+            return;
+          }
+
+          orderCompleted = true;
+
+          submitButton.textContent = '구매 완료';
+
+          resultMessage.style.display = 'block';
+          resultMessage.innerHTML =
+            '<strong>주문이 완료되었습니다!</strong><br>' +
+            '주문번호: ' + escapeHtml(result.orderId) + '<br>' +
+            '구매 포인트: ' + formatPrice(result.total) + '<br>' +
+            '구매 후 잔여 포인트: <strong>' +
+            formatPrice(result.remainingBalance) + '</strong>';
+
+          document.querySelectorAll('.quantity-control button').forEach(function(button) {
+            button.disabled = true;
+          });
+
+         
+        })
+        .withFailureHandler(function(error) {
+          submitButton.disabled = false;
+          submitButton.textContent = '구매하기';
+
+          alert('주문 처리 중 오류가 발생했습니다.\n' + error.message);
+          console.error(error);
+        })
+        .submitOrder(formData);
+    }
+
+    // 페이지 시작
+    window.addEventListener('load', function() {
+      loadProducts();
+          });
+  </script>
+</body>
+</html>
