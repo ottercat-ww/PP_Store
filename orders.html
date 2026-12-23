@@ -138,6 +138,52 @@
         font-size: 29px;
       }
     }
+
+        .order-line {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 200px 110px;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .order-name {
+      justify-self: start;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #eef2ff;
+      color: #4a63c4;
+      font-weight: 700;
+    }
+
+    .order-points {
+      color: #666666;
+      font-size: 13px;
+    }
+
+    .order-date {
+      color: #767676;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    @media (max-width: 750px) {
+      .order-line {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+      }
+
+      .order-product,
+      .order-points {
+        grid-column: 1 / -1;
+      }
+
+      .order-date {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+    
   </style>
 </head>
 
@@ -197,14 +243,11 @@
 
         return `
           <article class="history-item">
-            <div class="history-top">
-              <span class="history-name">${escapeHtml(order.name)}</span>
-              <span class="history-date">${escapeHtml(order.date)}</span>
-            </div>
-            <div class="history-product">${escapeHtml(order.product)} ${Number(order.quantity)}개</div>
-            <div class="history-points">
-              <span>구매 전 보유: ${formatPrice(order.initialBalance)}</span>
-              <span>구매 후 잔여: ${formatPrice(order.remainingBalance)}</span>
+            <div class="order-line">
+              <span class="order-name">${escapeHtml(order.name)}</span>
+              <span class="order-product">${escapeHtml(order.product)} ${Number(order.quantity)}개</span>
+              <span class="order-points">${formatPrice(order.initialBalance)} - ${formatPrice(order.initialBalance - order.remainingBalance)} = ${formatPrice(order.remainingBalance)}</span>
+              <span class="order-date">${escapeHtml(order.date)}</span>
             </div>
             ${memo ? `<div class="history-memo">${escapeHtml(memo)}</div>` : ''}
           </article>
